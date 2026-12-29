@@ -1,6 +1,10 @@
 task tagRelease {
     description = "Tags the current head with the project\'s version."
     doLast {
+        // pushing a RELEASE-* tag runs publish.yml, so a tag names a release version
+        if (version.toString().endsWith("SNAPSHOT")) {
+            throw new GradleException("tagRelease refuses ${version}: a release tag carries a release version")
+        }
         grgit.tag.add {
             name = "RELEASE-${project.version.toString()}"
             message = "New release in version ${version}"
