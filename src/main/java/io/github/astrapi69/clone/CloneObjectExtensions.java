@@ -176,7 +176,7 @@ public final class CloneObjectExtensions
 	{
 		if (source instanceof String)
 		{
-			return Optional.of((T)new String(((String)source).getBytes()));
+			return Optional.of((T)new String((String)source));
 		}
 		try
 		{

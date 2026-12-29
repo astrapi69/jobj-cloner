@@ -18,6 +18,7 @@ CHANGED:
 FIXED:
 
 - the clone of an object no longer replaces the static arrays of its class with copies, copies the inherited fields too, and an object with a null array or a null enum can be cloned (#1)
+- the clone of a string no longer loses the characters that the default charset of the machine does not have
 
 Version 2.1
 -------------
