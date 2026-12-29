@@ -1,6 +1,5 @@
 dependencies {
 
-    implementation libs.cloning
     implementation libs.jobj.reflect
 
     testImplementation libs.silly.collection

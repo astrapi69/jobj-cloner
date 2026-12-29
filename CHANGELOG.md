@@ -11,15 +11,24 @@ ADDED:
 CHANGED:
 
 - update of gradle to new version 8.8
-- update of gradle-plugin dependency 'com.diffplug.spotless:spotless-plugin-gradle' to new minor version 7.0.0.BETA1
+- update of gradle plugins: spotless to version 8.12.0, version-catalog-update to 1.1.3, and versions to 0.67.0 under
+  its new id 'io.github.ben-manes.versions'
 - update of dependency jobj-reflect in minor version 2.4
-- update of test dependency junit-jupiter to new version 5.11.0-M2
+- update of test dependencies: junit-jupiter to version 6.1.3, silly-collection to 28, test-object to 9.1
+- Spotless keeps the license header, and tagRelease calls git itself
 - releases go to Maven Central through the Central Portal, as in the rest of the family: the
   `com.gradleup.nmcp` plugin uploads, the maintainer releases each deployment in the Portal, and a
   `RELEASE-*` tag runs the new `publish.yml`, which signs with the signing subkey that the secret
   `GPG_KEY_ID` names. An upload leaves only from CI, a release only from its tag; a half-configured key
   and a release without a key are refused. The OSSRH this project published to is shut down: its settings
   are gone, and snapshots resolve from the Central Portal's snapshot repository
+
+REMOVED:
+
+- the dependency 'io.github.kostaskougios:cloning': no class of this library uses it, and it brought objenesis into
+  every consumer's class path
+- the gradle plugins lombok, license and grgit, and with the license plugin the file LICENSE.txt in the jar, a template
+  that named neither the year nor the owner
 
 FIXED:
 
