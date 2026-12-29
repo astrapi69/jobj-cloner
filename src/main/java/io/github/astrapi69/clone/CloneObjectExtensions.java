@@ -28,6 +28,7 @@ import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Optional;
 
 import io.github.astrapi69.reflection.ReflectionExtensions;
@@ -157,13 +158,18 @@ public final class CloneObjectExtensions
 	}
 
 	/**
-	 * Clone object with reflection optional.
+	 * Clones the given object with reflection: a new instance from the constructor without
+	 * arguments that gets the values of the instance fields, the inherited ones included.<br>
+	 * <br>
+	 * Static fields belong to the class and are left alone. A final field keeps what the
+	 * constructor gave it, and so do the fields of a superclass whose module does not open them,
+	 * for instance a class of the JDK. The clone is shallow but for arrays, which are copied.
 	 *
 	 * @param <T>
 	 *            the type parameter
 	 * @param source
 	 *            the source
-	 * @return the optional
+	 * @return the optional with the clone or an empty optional if the object could not be cloned
 	 */
 	@SuppressWarnings("unchecked")
 	public static <T> Optional<T> cloneObjectWithReflection(T source)
@@ -175,9 +181,13 @@ public final class CloneObjectExtensions
 		try
 		{
 			T clone = (T)source.getClass().getDeclaredConstructor().newInstance();
-			for (Field field : source.getClass().getDeclaredFields())
+			boolean sourceIsClosed = isClosed(source.getClass());
+			for (Class<?> type = source.getClass(); type != null; type = type.getSuperclass())
 			{
-				ReflectionExtensions.copyFieldValue(source, clone, field);
+				if (sourceIsClosed || !isClosed(type))
+				{
+					copyInstanceFields(source, clone, type);
+				}
 			}
 			return Optional.of(clone);
 		}
@@ -185,6 +195,70 @@ public final class CloneObjectExtensions
 		{
 			return Optional.empty();
 		}
+	}
+
+	/**
+	 * Copies the values of the instance fields that the given class declares
+	 *
+	 * @param source
+	 *            the object to read from
+	 * @param clone
+	 *            the object to write to
+	 * @param type
+	 *            the class of both objects or one of its superclasses
+	 * @throws IllegalAccessException
+	 *             if a field can not be read or written
+	 */
+	private static void copyInstanceFields(final Object source, final Object clone,
+		final Class<?> type) throws IllegalAccessException
+	{
+		for (Field field : type.getDeclaredFields())
+		{
+			if (!Modifier.isStatic(field.getModifiers()))
+			{
+				copyInstanceField(source, clone, field);
+			}
+		}
+	}
+
+	/**
+	 * Copies the value of the given instance field. A null value is set here, because
+	 * {@link ReflectionExtensions#copyFieldValue(Object, Object, Field)} fails on a null array and
+	 * on a null enum
+	 *
+	 * @param source
+	 *            the object to read from
+	 * @param clone
+	 *            the object to write to
+	 * @param field
+	 *            the instance field
+	 * @throws IllegalAccessException
+	 *             if the field can not be read or written
+	 */
+	private static void copyInstanceField(final Object source, final Object clone,
+		final Field field) throws IllegalAccessException
+	{
+		boolean writable = !Modifier.isFinal(field.getModifiers()) && field.trySetAccessible();
+		if (writable && field.get(source) == null)
+		{
+			field.set(clone, null);
+			return;
+		}
+		ReflectionExtensions.copyFieldValue(source, clone, field);
+	}
+
+	/**
+	 * Checks if the module of the given class keeps the fields of the class from
+	 * {@link ReflectionExtensions}, which reads and writes them
+	 *
+	 * @param type
+	 *            the class
+	 * @return true if the fields can not be read
+	 */
+	private static boolean isClosed(final Class<?> type)
+	{
+		return !type.getModule().isOpen(type.getPackageName(),
+			ReflectionExtensions.class.getModule());
 	}
 
 }
