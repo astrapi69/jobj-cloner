@@ -15,6 +15,10 @@ CHANGED:
 - update of dependency jobj-reflect in minor version 2.4
 - update of test dependency junit-jupiter to new version 5.11.0-M2
 
+FIXED:
+
+- the clone of an object no longer replaces the static arrays of its class with copies, copies the inherited fields too, and an object with a null array or a null enum can be cloned (#1)
+
 Version 2.1
 -------------
 
