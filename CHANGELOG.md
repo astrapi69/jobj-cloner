@@ -7,10 +7,12 @@ Version 2.2-SNAPSHOT
 ADDED:
 
 - new libs.versions.toml file for new automatic catalog versions update
+- `./gradlew build` compares the public API with the last release on Maven Central: a break within a major version
+  fails the build
 
 CHANGED:
 
-- update of gradle to new version 8.8
+- update of gradle to new version 9.9.4
 - update of gradle plugins: spotless to version 8.12.0, version-catalog-update to 1.1.3, and versions to 0.67.0 under
   its new id 'io.github.ben-manes.versions'
 - update of dependency jobj-reflect in minor version 2.4
