@@ -18,6 +18,7 @@ CHANGED:
 - update of dependency jobj-reflect in minor version 2.4
 - update of test dependencies: junit-jupiter to version 6.1.3, silly-collection to 28, test-object to 9.1
 - Spotless keeps the license header, and tagRelease calls git itself
+- a javadoc warning fails the build, and the pages are written in English whatever the locale of the machine
 - releases go to Maven Central through the Central Portal, as in the rest of the family: the
   `com.gradleup.nmcp` plugin uploads, the maintainer releases each deployment in the Portal, and a
   `RELEASE-*` tag runs the new `publish.yml`, which signs with the signing subkey that the secret
