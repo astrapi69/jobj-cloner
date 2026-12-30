@@ -17,7 +17,7 @@ CHANGED:
 - update of gradle plugins: spotless to version 8.12.0, version-catalog-update to 1.1.3, and versions to 0.67.0 under
   its new id 'io.github.ben-manes.versions'
 - update of dependency jobj-reflect in minor version 2.4
-- update of test dependencies: junit-jupiter to version 6.1.3, silly-collection to 28, test-object to 9.1
+- update of test dependencies: junit-jupiter to version 6.1.3, silly-collection to 30.0, test-object to 9.1
 - Spotless keeps the license header, and tagRelease calls git itself
 - a javadoc warning fails the build, and the pages are written in English whatever the locale of the machine
 - two builds of the same commit give the same artifacts: the manifest no longer names the build time, the JDK's patch
