@@ -3,6 +3,7 @@ gradle-plugin-nmcp-version = "1.6.2"
 gradle-plugin-spotless-version = "8.12.0"
 gradle-plugin-version-catalog-update-version = "1.1.3"
 gradle-plugin-versions-version = "0.67.0"
+japicmp-version = "0.28.0"
 jobj-reflect-version = "2.4"
 junit-jupiter-version = "6.1.3"
 junit-platform-launcher-version = "6.1.3"
@@ -12,6 +13,7 @@ test-object-version = "9.1"
 vintage-time-version = "6"
 
 [libraries]
+japicmp = { module = "com.github.siom79.japicmp:japicmp", version.ref = "japicmp-version" }
 jobj-reflect = { module = "io.github.astrapi69:jobj-reflect", version.ref = "jobj-reflect-version" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter-version" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform-launcher-version" }
