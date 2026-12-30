@@ -1,7 +1,7 @@
 ## Change log
 ----------------------
 
-Version 2.2-SNAPSHOT
+Version 3-SNAPSHOT
 -------------
 
 ADDED:
@@ -12,11 +12,12 @@ ADDED:
 
 CHANGED:
 
+- this version needs Java 25, which makes it a new major version; 2.1 is the last one for Java 17
 - update of gradle to new version 9.9.4
 - update of gradle plugins: spotless to version 8.12.0, version-catalog-update to 1.1.3, and versions to 0.67.0 under
   its new id 'io.github.ben-manes.versions'
 - update of dependency jobj-reflect in minor version 2.4
-- update of test dependencies: junit-jupiter to version 6.1.3, silly-collection to 28, test-object to 9.1
+- update of test dependencies: junit-jupiter to version 6.1.3, silly-collection to 30.0, test-object to 9.1
 - Spotless keeps the license header, and tagRelease calls git itself
 - a javadoc warning fails the build, and the pages are written in English whatever the locale of the machine
 - two builds of the same commit give the same artifacts: the manifest no longer names the build time, the JDK's patch
