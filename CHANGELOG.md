@@ -1,8 +1,11 @@
 ## Change log
 ----------------------
 
-Version 3-SNAPSHOT
+Version 3
 -------------
+
+The clone of an object leaves the static arrays of its class alone and has the inherited fields too. The version needs Java
+25, which is why it is a new major version: the public API is the one of 2.1.
 
 ADDED:
 
