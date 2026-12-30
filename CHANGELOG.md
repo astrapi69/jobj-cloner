@@ -1,7 +1,7 @@
 ## Change log
 ----------------------
 
-Version 2.2-SNAPSHOT
+Version 3-SNAPSHOT
 -------------
 
 ADDED:
@@ -12,6 +12,7 @@ ADDED:
 
 CHANGED:
 
+- this version needs Java 25, which makes it a new major version; 2.1 is the last one for Java 17
 - update of gradle to new version 9.9.4
 - update of gradle plugins: spotless to version 8.12.0, version-catalog-update to 1.1.3, and versions to 0.67.0 under
   its new id 'io.github.ben-manes.versions'
